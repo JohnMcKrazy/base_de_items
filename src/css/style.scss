@@ -10,7 +10,7 @@
     align-items: center;
 }
 :root {
-    --iconSize: 4rem;
+    --iconSize: 3.5rem;
     --br: 1rem;
     --white: hsl(0, 0%, 100%);
     --white_off: hsl(0, 0%, 95%);
@@ -92,6 +92,7 @@ BUTTON {
     background: none;
     border: none;
     cursor: pointer;
+    color: var(--text_color);
 }
 
 .icon_container {
@@ -132,6 +133,7 @@ SVG {
 .header {
     width: 100%;
     padding: 3rem 2rem 1rem;
+
     h1 {
         text-align: center;
         font-size: 2.5rem;
@@ -181,26 +183,50 @@ SVG {
         right: 1rem;
     }
 }
-.center {
-    left: 50%;
-    transform: translateX(-50%);
-}
+
 .content {
     border-radius: 2rem 2rem 0 0;
     width: 100%;
     height: fit-content;
     padding: 2rem;
 }
-.flex {
-    display: flex;
-}
-.column {
-    flex-direction: column;
-}
+
 [container] {
     border-radius: var(--br);
 }
+.btn {
+    border-radius: var(--br);
+    height: fit-content;
+}
+.btn_w,
+.btn_f {
+    padding: 0.5rem 1rem;
+    background: var(--color_base);
+    width: 100%;
+}
+.btn_w {
+    @include flex(row, center, center);
+    gap: 0.5rem;
 
+    .icon_container {
+        padding: 0 0;
+        width: calc(var(--iconSize) - 1rem);
+        height: calc(var(--iconSize) - 1rem);
+    }
+}
+.btn_f {
+    font-size: 1.5rem;
+}
+[btn-active="true"] {
+    background: var(--color_base) !important;
+}
+[btn-active="false"] {
+    background: var(--bg_t) !important;
+}
+.btns_container {
+    width: 100%;
+    @include flex(row, space-evenly, center);
+}
 .nav {
     position: fixed;
     top: 1rem;
@@ -307,6 +333,8 @@ OPTION {
     .img_container {
         overflow: hidden;
         border-radius: 1rem;
+        max-width: 20rem;
+        height: auto;
     }
 }
 [visible] {
