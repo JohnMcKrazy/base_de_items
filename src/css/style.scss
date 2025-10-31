@@ -12,9 +12,9 @@
 :root {
     --iconSize: 4rem;
     --br: 1rem;
-    --white: white;
+    --white: hsl(0, 0%, 100%);
     --white_off: hsl(0, 0%, 95%);
-    --black: black;
+    --black: hsl(0, 0%, 0%);
     --black_off: hsl(0, 0%, 5%);
 
     --cyan: cyan;
@@ -24,16 +24,18 @@
     --border_color: var(--cyan_st);
 }
 [color-scheme="dark"] {
-    --bg: black;
-    --tc: white;
+    --bg: var(--black);
+    --tc: var(--white_off);
     --bg_t: rgba(34, 34, 34, 0.6);
     --text_color: var(--white_off);
+    --text_color_contrast: var(--black_off);
 }
 [color-scheme="light"] {
-    --bg: whitesmoke;
-    --tc: black;
+    --bg: var(--white);
+    --tc: var(--black_off);
     --bg_t: rgba(235, 235, 235, 0.6);
     --text_color: var(--black_off);
+    --text_color_contrast: var(--white_off);
 }
 
 :root {
@@ -183,28 +185,10 @@ SVG {
     left: 50%;
     transform: translateX(-50%);
 }
-INPUT {
-    background: var(--bg);
-    border: none;
-    padding: 0.5rem 1rem;
-    color: var(--text_color);
-}
-FORM {
-    LABEL {
-        width: 100%;
-        INPUT[type="checkbox"] {
-            accent-color: var(--color_base);
-        }
-        INPUT[type="number"],
-        INPUT[type="text"] {
-            width: 100%;
-        }
-    }
-}
 .content {
     border-radius: 2rem 2rem 0 0;
     width: 100%;
-    height: 100%;
+    height: fit-content;
     padding: 2rem;
 }
 .flex {
@@ -217,13 +201,13 @@ FORM {
     border-radius: var(--br);
 }
 
-NAV {
+.nav {
     position: fixed;
     top: 1rem;
-    right: 1rem;
+
     z-index: 5;
 
-    [menu-btn] {
+    .btn {
         position: relative;
         border-radius: var(--br);
         &:hover::before {
@@ -258,21 +242,85 @@ NAV {
         position: absolute;
         top: calc(100% + 0.5rem);
         right: 0;
+        @include flex(column, flex-start, center);
     }
 }
+.nav_menu {
+    right: 1rem;
+}
+.nav_extras {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+.nav_extras {
+    left: 1rem;
+}
+INPUT,
+SELECT,
+OPTION {
+    padding: 0.5rem 1rem;
+    background: none;
+    border: none;
+}
 
+.form {
+    @include flex(column, flex-start, flex-start);
+    gap: 0.5rem;
+    width: 100%;
+    accent-color: var(--color_base);
+    .input_control {
+        width: 100%;
+    }
+    .input_control:not(.input_control:first-child) {
+        @include flex(row, flex-start, center);
+        gap: 0.5rem;
+        background: var(--bg);
+        border-radius: 1rem;
+        padding: 0 1rem;
+        background: none;
+        border: var(--text_color) 1px solid;
+    }
+    .input_control:first-child {
+        justify-content: flex-end;
+    }
+
+    INPUT:not(INPUT[type="checkbox"]),
+    SELECT,
+    OPTION {
+        width: 100%;
+        text-align: center;
+        color: var(--tc);
+    }
+    SELECT,
+    OPTION {
+        background: var(--bg);
+    }
+    INPUT[type="number"] {
+        padding: 0.5rem 0 0.5rem 1rem;
+    }
+    INPUT[type="number"] {
+        &::-webkit-inner-spin-button {
+            opacity: 1;
+        }
+    }
+    .img_container {
+        overflow: hidden;
+        border-radius: 1rem;
+    }
+}
 [visible] {
     transition: opacity 500ms ease-in-out;
 }
 [show="false"] {
-    display: none;
+    display: none !important;
 }
 [visible="false"] {
-    opacity: 0;
+    opacity: 0 !important;
 }
 [show="true"] {
-    display: flex;
+    display: flex !important;
 }
 [visible="true"] {
-    opacity: 100%;
+    opacity: 100% !important;
 }

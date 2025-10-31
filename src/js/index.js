@@ -138,3 +138,18 @@ appWindows.forEach((window) => {
         startScanner();
     }
 });
+const imgInputAdd = selector("#input_img_add");
+const imgShowAdd = selector("#show_img_add");
+imgShowAdd.src = noImgLink;
+const imgUploadInputs = selectorAll("[img-upload]").forEach((imgUpload) => {
+    const imgContainer = selector(`#show_img_${imgUpload.getAttribute("img-upload")}`);
+    imgContainer.src = noImgLink;
+    imgUpload.addEventListener("change", (e) => {
+        console.log(e);
+        const [file] = imgUpload.files;
+        if (file) {
+            console.log(file);
+            imgContainer.src = URL.createObjectURL(file);
+        }
+    });
+});
