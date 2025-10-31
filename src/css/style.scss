@@ -139,18 +139,30 @@ SVG {
         font-size: 2.5rem;
     }
 }
+
+.user_data {
+    color: var(--text_color);
+    @include flex(row, flex-start, center);
+    gap: 1rem;
+    margin-bottom: 2rem;
+    .user_img {
+        border-radius: 50%;
+        border: solid var(--color_base) 2px;
+        overflow: hidden;
+        max-width: 10rem;
+        height: 10rem;
+    }
+}
 .cards_container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-
     gap: 1rem;
-    height: 100%;
 }
 .card {
     width: 100%;
     border-radius: 1rem;
     height: 100%;
-    min-height: 15rem;
+    max-height: 15rem;
     overflow: hidden;
 }
 .edition_card {
@@ -166,7 +178,6 @@ SVG {
         text-align: center;
         border-radius: 2rem;
         padding: 0.5rem 1em;
-
         font-size: 1.2rem;
         color: var(--white_off);
     }

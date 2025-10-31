@@ -209,7 +209,6 @@ const imgUploadInputs = selectorAll("[img-upload]").forEach((imgUpload) => {
 });
 
 selectorAll("[search-btn]").forEach((btn) => {
-  console.log(btn);
   btn.addEventListener("click", () => {
     const target = btn.getAttribute("search-btn");
     console.log(target);

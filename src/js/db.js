@@ -3,6 +3,7 @@ export const db = {
     {
       nombre: "Jonathan",
       apellido: "Grajeda",
+      items: [1234, 4321, 2341, 3421, 2431],
     },
   ],
   editoriales: [
@@ -13,10 +14,11 @@ export const db = {
           nombre: "Mini Libros Disney",
           ediciones: [
             {
+              id: 1234,
               descripcion: "Bolt",
               imagen:
                 "https://http2.mlstatic.com/D_NQ_NP_2X_805306-MLA54182966574_032023-F.webp",
-              codigo: "",
+              codigo: "43523546",
               edicion: "14",
             },
             {
@@ -150,6 +152,7 @@ export const db = {
               edicion: "3",
             },
             {
+              id: 4321,
               descripcion: "Led Zeppelin",
               imagen:
                 "https://mx.salvat.com/colecciones/metal-planet/images/entreg3.png",
